@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Health Hitch</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #dec9aa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #000;
+      cursor: pointer;
+    }
+
+    .container {
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .container:active {
+      transform: scale(0.98);
+    }
+
+    .logo {
+      width: 150px;
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    h1 {
+      font-size: 2rem;
+      letter-spacing: 0.3rem;
+      margin: 10px 0;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      letter-spacing: 0.25rem;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    .divider {
+      width: 50px;
+      height: 2px;
+      background-color: #000;
+      margin: 20px auto 0;
+      transition: width 0.3s ease;
+    }
+
+    .container:hover .divider {
+      width: 70px;
+    }
+
+    .instruction {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { opacity: 0.7; }
+    }
+  </style>
+</head>
+<body onclick="navigateToHomepage()">
+  <div class="container">
+    <img src="logo.jpg" alt="Healthcare Logo" class="logo">
+    <h1>HEALTH HITCH</h1>
+    <div class="tagline">HITCH A RIDE TO BETTER HEALTH</div>
+    <div class="divider"></div>
+    <div class="instruction">Press Enter or Click Anywhere to Continue</div>
+  </div>
+  <script>
+    // Function to navigate to homepage
+    function navigateToHomepage() {
+      window.location.href = 'homepage.html';
+    }
+    
+    // Listen for Enter key press
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        navigateToHomepage();
+      }
+    });
+    
+    // Add click event to the entire body
+    document.body.addEventListener('click', navigateToHomepage);
+  </script>
+</body>
+</html>

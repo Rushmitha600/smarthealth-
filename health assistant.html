@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartBot - Symptom Analyzer | Health Hitch</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f9ff;
+      color: #003366;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 60px auto;
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 35px 40px;
+      box-shadow: 0 8px 20px rgba(0, 82, 147, 0.1);
+      border: 1px solid #d6e7ff;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      color: #0052a3;
+      margin-bottom: 10px;
+    }
+
+    p.description {
+      text-align: center;
+      font-size: 16px;
+      color: #4a6fa5;
+      margin-bottom: 25px;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 15px;
+      font-size: 16px;
+      border: 1.5px solid #b8d4ff;
+      border-radius: 10px;
+      resize: none;
+      background-color: #f8fbff;
+      color: #003366;
+      height: 120px;
+      transition: border 0.3s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #0072e3;
+      box-shadow: 0 0 0 2px rgba(0, 114, 227, 0.2);
+    }
+
+    button {
+      background-color: #0072e3;
+      color: white;
+      font-size: 16px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background-color: #005bb5;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .home-button {
+      background-color: #e0e9f5;
+      color: #0052a3;
+    }
+
+    .home-button:hover {
+      background-color: #c8d8f0;
+    }
+
+    .result {
+      margin-top: 30px;
+      padding: 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 17px;
+      text-align: center;
+      display: none;
+      border-left: 5px solid;
+    }
+
+    .critical {
+      background-color: #f0f7ff;
+      color: #d10000;
+      border-left-color: #d10000;
+    }
+
+    .emergency {
+      background-color: #f0f7ff;
+      color: #e67300;
+      border-left-color: #e67300;
+    }
+
+    .normal {
+      background-color: #f0f7ff;
+      color: #007a3d;
+      border-left-color: #007a3d;
+    }
+
+    .emoji {
+      font-size: 20px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🤖 SmartBot Symptom Analyzer</h2>
+    <p class="description">Describe your symptoms below for immediate medical assessment</p>
+
+    <textarea id="symptoms" placeholder="e.g., chest pain, difficulty breathing, high fever..."></textarea>
+    
+    <div class="button-container">
+      <button class="home-button" onclick="window.location.href='homepage1.html'">← Back to Health Hitch</button>
+      <button onclick="checkSymptom()">Analyze Symptoms</button>
+    </div>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function checkSymptom() {
+      const input = document.getElementById("symptoms").value.toLowerCase();
+      const resultBox = document.getElementById("result");
+
+      // Clear previous result
+      resultBox.style.display = "none";
+      
+      if (!input.trim()) {
+        alert("Please describe your symptoms before submitting.");
+        return;
+      }
+
+      // Emergency conditions
+      const emergencyConditions = [
+        'heart attack', 'stroke', 'chest pain', 'unconscious',
+        'difficulty breathing', 'severe bleeding', 'choking',
+        'stopped breathing', 'severe allergic reaction',
+        'suicidal', 'homicidal', 'poisoning'
+      ];
+
+      // Urgent conditions
+      const urgentConditions = [
+        'high fever', 'vomiting blood', 'severe pain',
+        'burn', 'bleeding', 'infection', 'fracture',
+        'broken bone', 'severe dizziness', 'black stool',
+        'swelling throat', 'cannot swallow'
+      ];
+
+      const isEmergency = emergencyConditions.some(cond => input.includes(cond));
+      const isUrgent = urgentConditions.some(cond => input.includes(cond));
+
+      if (isEmergency) {
+        resultBox.innerHTML = '<span class="emoji">🚑</span> <strong>CRITICAL EMERGENCY!</strong> Ambulance and medical team dispatched. Stay calm and follow instructions.';
+        resultBox.className = "result critical";
+      } else if (isUrgent) {
+        resultBox.innerHTML = '<span class="emoji">⚠</span> <strong>URGENT CARE NEEDED!</strong> Ambulance is on the way. Please prepare for medical attention.';
+        resultBox.className = "result emergency";
+      } else {
+        resultBox.innerHTML = '<span class="emoji">📅</span> <strong>NON-EMERGENCY</strong> - Appointment booked for today. Monitor symptoms and call if they worsen.';
+        resultBox.className = "result normal";
+      }
+
+      resultBox.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

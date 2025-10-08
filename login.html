@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Login</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #eef5ff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 400px;
+      margin: 80px auto;
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 90, 150, 0.1);
+      border: 1px solid #cce0ff;
+    }
+
+    h2 {
+      text-align: center;
+      color: #004080;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #b3d1ff;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #0077cc;
+      color: white;
+      font-size: 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    .link {
+      margin-top: 12px;
+      text-align: center;
+      color: #0052a3;
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 14px;
+    }
+
+    .message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+      color: #004080;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Hospital Login Portal</h2>
+
+    <div id="login-section">
+      <input type="text" id="login-username" placeholder="Username">
+      <input type="password" id="login-password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <div class="link" onclick="showCreateAccount()">Create Account</div>
+    </div>
+
+    <div id="create-section" class="hidden">
+      <input type="text" id="create-username" placeholder="New Username">
+      <input type="password" id="create-password" placeholder="New Password">
+      <button onclick="createAccount()">Create Account</button>
+      <div class="link" onclick="showLogin()">Back to Login</div>
+    </div>
+
+    <div class="message" id="message-box"></div>
+  </div>
+
+  <script>
+    let registeredUser = { username: "", password: "" };
+
+    function showCreateAccount() {
+      document.getElementById("login-section").classList.add("hidden");
+      document.getElementById("create-section").classList.remove("hidden");
+      document.getElementById("message-box").textContent = "";
+    }
+
+    function showLogin() {
+      document.getElementById("create-section").classList.add("hidden");
+      document.getElementById("login-section").classList.remove("hidden");
+      document.getElementById("message-box").textContent = "";
+    }
+
+    function createAccount() {
+      const user = document.getElementById("create-username").value.trim();
+      const pass = document.getElementById("create-password").value.trim();
+
+      if (user && pass) {
+        registeredUser.username = user;
+        registeredUser.password = pass;
+        document.getElementById("message-box").textContent = "✅ Account created successfully!";
+      } else {
+        document.getElementById("message-box").textContent = "⚠ Please enter all fields.";
+      }
+    }
+
+    function login() {
+      const user = document.getElementById("login-username").value.trim();
+      const pass = document.getElementById("login-password").value.trim();
+
+      if (user && pass) {
+        if (user === registeredUser.username && pass === registeredUser.password) {
+          document.getElementById("message-box").textContent = "✅ Login successful!";
+        } else {
+          document.getElementById("message-box").textContent = "❌ Incorrect username or password.";
+        }
+      } else {
+        document.getElementById("message-box").textContent = "⚠ Please enter login details.";
+      }
+    }
+  </script>
+</body>
+</html>

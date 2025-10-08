@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Appointment | Health Hitch</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 40px;
+    }
+
+    .appointment-form {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+
+    .appointment-form h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    select, input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    /* Improved Back to Home button */
+    .back-home-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 20px;
+      background-color: #3498db;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .back-home:hover {
+      background-color: #2980b9;
+      text-decoration: none;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .back-home i {
+      margin-right: 8px;
+    }
+  </style>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="appointment-form">
+    <h2>Book a Doctor Appointment</h2>
+    <form id="appointmentForm">
+      <div class="form-group">
+        <label for="specialty">Select Specialty</label>
+        <select id="specialty" required onchange="filterDoctors()">
+          <option value="">-- Select Specialty --</option>
+          <option value="general">General Checkup</option>
+          <option value="cardiology">Cardiology</option>
+          <option value="dermatology">Dermatology</option>
+          <option value="neurology">Neurology</option>
+          <option value="orthopedics">Orthopedics</option>
+          <option value="pediatrics">Pediatrics</option>
+          <option value="gynecology">Gynecology</option>
+          <option value="psychiatry">Psychiatry</option>
+          <option value="ent">ENT (Ear, Nose, Throat)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="doctor">Select Doctor</label>
+        <select id="doctor" required>
+          <option value="">-- Select Doctor --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="date">Preferred Appointment Date</label>
+        <input type="date" id="date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="problem">Describe Your Problem</label>
+        <textarea id="problem" rows="4" placeholder="Describe your symptoms..." required></textarea>
+      </div>
+
+      <button type="submit">Book Appointment</button>
+      
+      <!-- Improved Back to Home button -->
+      <div class="back-home-container">
+        <a href="homepage1.html" class="back-home">
+          <i class="fas fa-home"></i> Back to Homepage
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const doctorsBySpecialty = {
+      general: ["Dr. Anjali Mehra", "Dr. Rakesh Verma", "Dr. Sunil Sharma"],
+      cardiology: ["Dr. Neha Kapoor", "Dr. Arjun Malhotra", "Dr. Sameer Roy"],
+      dermatology: ["Dr. Priya Desai", "Dr. Kunal Bhatt", "Dr. Aarti Singh"],
+      neurology: ["Dr. Rohit Das", "Dr. Sneha Iyer", "Dr. Varun Nair"],
+      orthopedics: ["Dr. Meera Khanna", "Dr. Rajiv Menon", "Dr. Vivek Tiwari"],
+      pediatrics: ["Dr. Nisha Bhatia", "Dr. Ankit Shah", "Dr. Komal Gupta"],
+      gynecology: ["Dr. Swati Rao", "Dr. Anuradha Pillai", "Dr. Ritu Sharma"],
+      psychiatry: ["Dr. Deepak Joshi", "Dr. Alka Choudhary", "Dr. Manish Sethi"],
+      ent: ["Dr. Tanya Jain", "Dr. Harish Kapoor", "Dr. Akshay Bansal"]
+    };
+
+    function filterDoctors() {
+      const specialty = document.getElementById("specialty").value;
+      const doctorSelect = document.getElementById("doctor");
+      doctorSelect.innerHTML = '<option value="">-- Select Doctor --</option>';
+
+      if (specialty && doctorsBySpecialty[specialty]) {
+        doctorsBySpecialty[specialty].forEach(doctor => {
+          const option = document.createElement("option");
+          option.value = doctor;
+          option.textContent = doctor;
+          doctorSelect.appendChild(option);
+        });
+      }
+    }
+
+    document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Appointment booked successfully!");
+      this.reset();
+      document.getElementById("doctor").innerHTML = '<option value="">-- Select Doctor --</option>';
+    });
+  </script>
+</body>
+</html>

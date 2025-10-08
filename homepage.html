@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHealth+ | Welcome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #f5f8fb;
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #263451;
+    }
+    nav {
+      background: #374151;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2.5em;
+      height: 68px;
+      box-shadow: 0 1px 8px rgba(60, 80, 120, 0.06);
+    }
+    .logo {
+      font-size: 1.45em;
+      font-weight: bold;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2em;
+    }
+    .nav-links a {
+      color: #e5e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1em;
+      transition: color 0.2s;
+    }
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: #3b82f6;
+      background: #fff2;
+      border-radius: 8px;
+      padding: 8px 18px;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 1.2em;
+    }
+    .btn {
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 28px;
+      font-size: 1em;
+      font-weight: 600;
+      margin-left: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn.secondary {
+      background: #6366f1;
+    }
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .hero-card {
+      max-width: 600px;
+      background: linear-gradient(105deg,#82c0ff 0%,#e1eafe 100%);
+      margin: 75px auto 0 auto;
+      border-radius: 27px;
+      padding: 56px 38px 49px 38px;
+      box-shadow: 0 14px 35px rgba(59,130,246,0.10);
+      text-align: center;
+    }
+    .hero-title {
+      color: #22345e;
+      font-size: 2.2em;
+      font-weight: bold;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+    .hero-desc {
+      color: #274472;
+      opacity: 0.93;
+      font-size: 1.15em;
+      margin-bottom: 32px;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1.4em;
+      margin-top: 15px;
+    }
+    .hero-actions .btn {
+      padding: 13px 32px;
+      font-size: 1.05em;
+      border-radius: 18px;
+      background: #3b82f6;
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(59,130,246,0.05);
+    }
+    .hero-actions .btn.secondary {
+      background: #64748b;
+    }
+    footer {
+      text-align: center;
+      margin-top: 78px;
+      font-size: 0.97em;
+      color: #56617a;
+    }
+    @media (max-width: 700px) {
+      .hero-card {
+        max-width: 98%;
+        padding: 35px 13px;
+      }
+      nav { padding: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">SmartHealth+</div>
+   <div class="nav-links">
+  <a href="index.html" class="active">Home</a>
+  <a href="services.html">Services</a>
+  <a href="#">Doctors</a>
+  <a href="#">Support</a>
+</div>
+    <div class="nav-actions">
+      <button class="btn">Log In</button>
+      <button class="btn secondary">Sign Up</button>
+    </div>
+  </nav>
+
+  <div class="hero-card">
+    <div class="hero-title">Unlock the Power of Health Management</div>
+    <div class="hero-desc">
+      Take control of your health with SmartHealth+. Book appointments, consult top doctors, manage medical records, and access pharmacy—all in one secure platform.
+    </div>
+    <div class="hero-actions">
+      <button class="btn">Explore Services</button>
+      <button class="btn secondary">Book Appointment</button>
+    </div>
+  </div>
+
+  <footer>© 2025 SmartHealth+. All rights reserved.</footer>
+</body>
+</html>

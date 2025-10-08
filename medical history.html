@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Medical Records</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Roboto+Slab:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #3b82f6;
+            --text: #1e293b;
+            --light-bg: #f8fafc;
+            --danger: #dc2626;
+            --success: #16a34a;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        h1 {
+            font-family: 'Roboto Slab', serif;
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin: 0;
+        }
+        
+        .patient-id {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .medical-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-family: 'Roboto Slab', serif;
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .section-title i {
+            font-size: 1.2rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .info-item {
+            margin-bottom: 1rem;
+        }
+        
+        .info-label {
+            font-weight: 500;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .info-value {
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: #f1f5f9;
+        }
+        
+        .alert {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .alert-warning {
+            background-color: #fef9c3;
+            color: #854d0e;
+        }
+        
+        .alert i {
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            min-height: 100px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e2e8f0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            border: 3px solid white;
+        }
+        
+        .timeline-date {
+            font-weight: 500;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .timeline-content {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-top: 0.5rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Added back button styles */
+        .back-home {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .back-home:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .back-home i {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-file-medical"></i> Patient Medical Records</h1>
+            <span class="patient-id" id="patient-id-display">ID: Loading...</span>
+        </header>
+        
+        <div id="existing-patient-view">
+            <div class="medical-card">
+                <h2 class="section-title"><i class="fas fa-user"></i> Patient Information</h2>
+                <div class="info-grid" id="patient-basic-info">
+                    <!-- Filled by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="medical-card">
+                <h2 class="section-title"><i class="fas fa-heartbeat"></i> Medical History</h2>
+                <div class="timeline" id="medical-timeline">
+                    <!-- Filled by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="medical-card">
+                <h2 class="section-title"><i class="fas fa-prescription-bottle-alt"></i> Current Medications</h2>
+                <div id="current-medications">
+                    <!-- Filled by JavaScript -->
+                </div>
+            </div>
+            
+            <button class="btn btn-outline" onclick="showNewPatientForm()">
+                <i class="fas fa-user-plus"></i> Register New Patient
+            </button>
+            
+            <!-- Added back to home button -->
+            <a href="homepage1.html" class="back-home">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+        
+        <div id="new-patient-view" class="hidden">
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-circle"></i>
+                <div>
+                    <strong>No patient record found</strong>
+                    <p>Please register as a new patient to continue</p>
+                </div>
+            </div>
+            
+            <div class="medical-card">
+                <h2 class="section-title"><i class="fas fa-user-edit"></i> New Patient Registration</h2>
+                
+                <form id="new-patient-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name *</label>
+                        <input type="text" id="full-name" required>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="form-group">
+                            <label for="dob">Date of Birth *</label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" required>
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="form-group">
+                            <label for="blood-group">Blood Group</label>
+                            <select id="blood-group">
+                                <option value="">Unknown</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address"></textarea>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergency-contact">Emergency Contact (Name & Relation)</label>
+                        <input type="text" id="emergency-contact">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergency-phone">Emergency Phone</label>
+                        <input type="tel" id="emergency-phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="medical-notes">Known Allergies or Medical Conditions</label>
+                        <textarea id="medical-notes"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="showExistingPatient()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Register Patient
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Added back to home button in new patient view -->
+                <a href="index.html" class="back-home" style="margin-top: 20px;">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample patient data (in real app, this would come from a database)
+        const samplePatients = {
+            "PAT-789456": {
+                id: "PAT-789456",
+                fullName: "Ananya Sharma",
+                dob: "1985-04-15",
+                age: 38,
+                gender: "Female",
+                bloodGroup: "B+",
+                height: 162,
+                weight: 58,
+                address: "24 Park Street, Kolkata, West Bengal 700016",
+                phone: "+91 9876543210",
+                email: "ananya.sharma@example.com",
+                emergencyContact: "Rahul Sharma (Husband)",
+                emergencyPhone: "+91 9876543211",
+                medicalNotes: "Allergic to penicillin, History of migraines",
+                registeredDate: "2018-05-12",
+                visits: [
+                    {
+                        date: "2023-03-03",
+                        doctor: "Dr. S. Chatterjee",
+                        diagnosis: "Viral Fever with mild dehydration",
+                        symptoms: "Fever (102°F), headache, body ache, fatigue",
+                        treatment: "Paracetamol 500mg every 8 hours for 3 days, ORS solution",
+                        notes: "Advised rest and fluid intake. Follow up if fever persists beyond 3 days."
+                    },
+                    {
+                        date: "2022-11-15",
+                        doctor: "Dr. M. Banerjee",
+                        diagnosis: "Migraine episode",
+                        symptoms: "Severe headache, nausea, light sensitivity",
+                        treatment: "Sumatriptan 50mg as needed, Rest in dark room",
+                        notes: "Recommended stress management techniques"
+                    },
+                    {
+                        date: "2022-07-22",
+                        doctor: "Dr. S. Chatterjee",
+                        diagnosis: "Annual health checkup",
+                        symptoms: "Routine checkup",
+                        treatment: "Blood tests, Lipid profile",
+                        notes: "All results within normal range. Cholesterol slightly elevated - advised dietary changes."
+                    }
+                ],
+                medications: [
+                    {
+                        name: "Sumatriptan",
+                        dosage: "50mg",
+                        frequency: "As needed for migraines",
+                        prescribed: "2022-11-15",
+                        prescribedBy: "Dr. M. Banerjee"
+                    },
+                    {
+                        name: "Multivitamin",
+                        dosage: "1 tablet",
+                        frequency: "Daily",
+                        prescribed: "2022-07-22",
+                        prescribedBy: "Dr. S. Chatterjee"
+                    }
+                ]
+            }
+        };
+
+        // DOM elements
+        const existingPatientView = document.getElementById('existing-patient-view');
+        const newPatientView = document.getElementById('new-patient-view');
+        const patientIdDisplay = document.getElementById('patient-id-display');
+        const patientBasicInfo = document.getElementById('patient-basic-info');
+        const medicalTimeline = document.getElementById('medical-timeline');
+        const currentMedications = document.getElementById('current-medications');
+        const newPatientForm = document.getElementById('new-patient-form');
+
+        // Check if patient exists (simulating checking against a database)
+        function checkPatientExists(patientId) {
+            return samplePatients[patientId] || null;
+        }
+
+        // Load patient data
+        function loadPatientData(patientId) {
+            const patient = checkPatientExists(patientId);
+            
+            if (patient) {
+                // Display patient ID
+                patientIdDisplay.textContent = ID: ${patient.id};
+                
+                // Display basic info
+                patientBasicInfo.innerHTML = `
+                    <div class="info-item">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value">${patient.fullName}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Age</div>
+                        <div class="info-value">${patient.age} years</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Gender</div>
+                        <div class="info-value">${patient.gender}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Blood Group</div>
+                        <div class="info-value">${patient.bloodGroup || 'Not specified'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Phone</div>
+                        <div class="info-value">${patient.phone}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Registered Since</div>
+                        <div class="info-value">${new Date(patient.registeredDate).toLocaleDateString()}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Address</div>
+                        <div class="info-value">${patient.address}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Emergency Contact</div>
+                        <div class="info-value">${patient.emergencyContact}<br>${patient.emergencyPhone}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Medical Notes</div>
+                        <div class="info-value">${patient.medicalNotes || 'None recorded'}</div>
+                    </div>
+                `;
+                
+                // Display medical timeline
+                medicalTimeline.innerHTML = patient.visits.map(visit => `
+                    <div class="timeline-item">
+                        <div class="timeline-date">${new Date(visit.date).toLocaleDateString()} - ${visit.doctor}</div>
+                        <div class="timeline-content">
+                            <p><strong>Diagnosis:</strong> ${visit.diagnosis}</p>
+                            <p><strong>Symptoms:</strong> ${visit.symptoms}</p>
+                            <p><strong>Treatment:</strong> ${visit.treatment}</p>
+                            ${visit.notes ? <p><strong>Notes:</strong> ${visit.notes}</p> : ''}
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Display current medications
+                if (patient.medications && patient.medications.length > 0) {
+                    currentMedications.innerHTML = patient.medications.map(med => `
+                        <div class="info-item">
+                            <div class="info-label">${med.name}</div>
+                            <div class="info-value">
+                                ${med.dosage} - ${med.frequency}<br>
+                                <small>Prescribed by ${med.prescribedBy} on ${new Date(med.prescribed).toLocaleDateString()}</small>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    currentMedications.innerHTML = '<p>No current medications</p>';
+                }
+                
+                showExistingPatient();
+            } else {
+                showNewPatientForm();
+            }
+        }
+
+        // Show existing patient view
+        function showExistingPatient() {
+            existingPatientView.style.display = 'block';
+            newPatientView.style.display = 'none';
+        }
+
+        // Show new patient form
+        function showNewPatientForm() {
+            existingPatientView.style.display = 'none';
+            newPatientView.style.display = 'block';
+            patientIdDisplay.textContent = "New Patient";
+        }
+
+        // Handle new patient form submission
+        newPatientForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Generate random patient ID
+            const newPatientId = 'PAT-' + Math.floor(100000 + Math.random() * 900000);
+            
+            // Create new patient object (in real app, this would save to database)
+            const newPatient = {
+                id: newPatientId,
+                fullName: document.getElementById('full-name').value,
+                dob: document.getElementById('dob').value,
+                age: calculateAge(document.getElementById('dob').value),
+                gender: document.getElementById('gender').value,
+                bloodGroup: document.getElementById('blood-group').value || null,
+                height: document.getElementById('height').value || null,
+                weight: document.getElementById('weight').value || null,
+                address: document.getElementById('address').value || null,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value || null,
+                emergencyContact: document.getElementById('emergency-contact').value || null,
+                emergencyPhone: document.getElementById('emergency-phone').value || null,
+                medicalNotes: document.getElementById('medical-notes').value || null,
+                registeredDate: new Date().toISOString().split('T')[0],
+                visits: [],
+                medications: []
+            };
+            
+            // Add to our "database" (in real app, this would be an API call)
+            samplePatients[newPatientId] = newPatient;
+            
+            // Load the new patient's data
+            loadPatientData(newPatientId);
+            
+            // Show success message
+            alert(Patient registered successfully!\nYour Patient ID: ${newPatientId});
+        });
+
+        // Helper function to calculate age from DOB
+        function calculateAge(dobString) {
+            const dob = new Date(dobString);
+            const diff = Date.now() - dob.getTime();
+            const ageDate = new Date(diff);
+            return Math.abs(ageDate.getUTCFullYear() - 1970);
+        }
+
+        // On page load, check for patient ID (in real app, this might come from login or URL)
+        // For demo purposes, we'll check for our sample patient first
+        window.addEventListener('load', function() {
+            // Try to load sample patient first
+            const samplePatientId = "PAT-789456";
+            loadPatientData(samplePatientId);
+            
+            // In a real app, you might have:
+            // const urlParams = new URLSearchParams(window.location.search);
+            // const patientId = urlParams.get('id');
+            // loadPatientData(patientId);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Help & Precautions</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #fceabb, #f8b500);
+      margin: 0;
+      padding: 40px 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+
+    h1 {
+      text-align: center;
+      color: #d90429;
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .symptom-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .symptom {
+      flex: 1 1 45%;
+      background: #f4f4f4;
+      padding: 10px 15px;
+      border-radius: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .symptom:hover {
+      background: #e0e0e0;
+    }
+
+    .precautions {
+      background-color: #fff3cd;
+      border-left: 5px solid #ffc107;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .precautions h3 {
+      margin-bottom: 10px;
+    }
+
+    .precaution-list {
+      list-style: disc;
+      padding-left: 20px;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      gap: 15px;
+    }
+
+    .ambulance-button {
+      flex: 1;
+      padding: 14px 30px;
+      background-color: #d90429;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      text-align: center;
+    }
+
+    .home-button {
+      flex: 1;
+      padding: 14px 30px;
+      background-color: #2b2d42;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ambulance-button:hover {
+      background-color: #b00222;
+    }
+
+    .home-button:hover {
+      background-color: #1a1a2e;
+    }
+
+    @media (max-width: 600px) {
+      .symptom {
+        flex: 1 1 100%;
+      }
+      
+      .button-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🚨 Emergency Help & Precautions</h1>
+
+    <div class="symptom-group">
+      <label class="symptom"><input type="checkbox" class="symptom-checkbox" value="chest"> Chest Pain</label>
+      <label class="symptom"><input type="checkbox" class="symptom-checkbox" value="breath"> Difficulty Breathing</label>
+      <label class="symptom"><input type="checkbox" class="symptom-checkbox" value="bleeding"> Heavy Bleeding</label>
+      <label class="symptom"><input type="checkbox" class="symptom-checkbox" value="unconscious"> Unconsciousness</label>
+      <label class="symptom"><input type="checkbox" class="symptom-checkbox" value="burn"> Severe Burns</label>
+      <label class="symptom"><input type="checkbox" class="symptom-checkbox" value="allergic"> Allergic Reaction</label>
+      <label class="symptom"><input type="checkbox" class="symptom-checkbox" value="fracture"> Fracture / Broken Bone</label>
+      <label class="symptom"><input type="checkbox" class="symptom-checkbox" value="stroke"> Stroke Symptoms</label>
+      <label class="symptom"><input type="checkbox" class="symptom-checkbox" value="poison"> Poisoning</label>
+      <label class="symptom"><input type="checkbox" class="symptom-checkbox" value="seizure"> Seizure</label>
+    </div>
+
+    <div class="precautions">
+      <h3>Precautions:</h3>
+      <ul class="precaution-list" id="precaution-list">
+        <li>Select symptoms above to view appropriate precautions.</li>
+      </ul>
+    </div>
+
+    <div class="button-group">
+      <a href="homepage.html" class="home-button">🏠 Back to Homepage</a>
+      <button class="ambulance-button" onclick="callAmbulance()">🚑 Call Ambulance</button>
+    </div>
+  </div>
+
+  <script>
+    const symptomPrecautions = {
+      chest: [
+        "Have the person sit and rest.",
+        "Loosen tight clothing.",
+        "Avoid giving food or drink.",
+        "Call emergency services immediately.",
+        "Monitor breathing and be ready for CPR."
+      ],
+      breath: [
+        "Help them into a comfortable position (usually sitting).",
+        "Use inhaler if prescribed.",
+        "Keep them calm and avoid crowding.",
+        "Seek immediate medical help."
+      ],
+      bleeding: [
+        "Apply firm pressure to the wound with clean cloth.",
+        "Elevate the area if possible.",
+        "Do not remove any large embedded object.",
+        "Call emergency services."
+      ],
+      unconscious: [
+        "Check if the person is breathing.",
+        "Place them in the recovery position.",
+        "Start CPR if they are not breathing.",
+        "Call for emergency help immediately."
+      ],
+      burn: [
+        "Cool the burn with water for 10–20 minutes.",
+        "Do not apply creams or pop blisters.",
+        "Cover with clean cloth.",
+        "Call for help if the burn is deep or large."
+      ],
+      allergic: [
+        "Look for swelling, difficulty breathing or rash.",
+        "Use epinephrine auto-injector if available.",
+        "Keep them calm and still.",
+        "Call emergency services immediately."
+      ],
+      fracture: [
+        "Do not move the broken area.",
+        "Immobilize with a splint or sling if trained.",
+        "Apply cold pack to reduce swelling.",
+        "Call for medical help."
+      ],
+      stroke: [
+        "Check FAST: Face drooping, Arm weakness, Speech difficulty, Time to call emergency.",
+        "Keep the person calm and sitting upright.",
+        "Do not give food or drink.",
+        "Call emergency services immediately."
+      ],
+      poison: [
+        "Do not induce vomiting unless told by poison control.",
+        "Identify the poison if possible.",
+        "Keep the person still and calm.",
+        "Call poison control or emergency services."
+      ],
+      seizure: [
+        "Clear area around the person.",
+        "Place them on their side after convulsions stop.",
+        "Do not put anything in their mouth.",
+        "Call emergency services if it lasts > 5 mins."
+      ]
+    };
+
+    const checkboxes = document.querySelectorAll('.symptom-checkbox');
+    const precautionList = document.getElementById('precaution-list');
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updatePrecautions));
+
+    function updatePrecautions() {
+      const selected = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value);
+      precautionList.innerHTML = '';
+
+      if (selected.length === 0) {
+        precautionList.innerHTML = '<li>Select symptoms above to view appropriate precautions.</li>';
+        return;
+      }
+
+      const allPrecautions = new Set();
+      selected.forEach(symptom => {
+        (symptomPrecautions[symptom] || []).forEach(p => allPrecautions.add(p));
+      });
+
+      allPrecautions.forEach(p => {
+        const li = document.createElement('li');
+        li.textContent = p;
+        precautionList.appendChild(li);
+      });
+    }
+
+    function callAmbulance() {
+      alert("🚨 Ambulance has been called! Please stay calm and follow the precautions.");
+    }
+  </script>
+
+</body>
+</html>
